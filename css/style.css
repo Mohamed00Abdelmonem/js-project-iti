@@ -1,0 +1,28 @@
+/* Custom styles to complement Bootstrap */
+
+body {
+    background-color: #f8f9fa; /* A lighter gray for the background */
+}
+
+.card-header h1, .card-header h2, .card-header h3, .card-header h4 {
+    margin-bottom: 0;
+}
+
+/* Ensure timer bar transitions smoothly */
+#timer-bar {
+    transition: width 1s linear, background-color 0.5s ease-in-out;
+}
+
+/* Custom styles for quiz answer buttons to override default Bootstrap behavior */
+.answer-btn.btn-success {
+    background-color: #198754 !important;
+    border-color: #198754 !important;
+    color: white !important;
+}
+
+.answer-btn.btn-danger {
+    background-color: #dc3545 !important;
+    border-color: #dc3545 !important;
+    color: white !important;
+}
+

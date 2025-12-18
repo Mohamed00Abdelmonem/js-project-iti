@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Questions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <header class="d-flex justify-content-between align-items-center p-3 my-3 text-white bg-dark rounded shadow-sm">
+            <h1 class="h4 mb-0">Manage Exam: <span id="exam-name-header"></span></h1>
+            <a href="teacher-dashboard.html" class="btn btn-secondary">Back to Dashboard</a>
+        </header>
+
+        <main>
+            <div class="row">
+                <div class="col-lg-5">
+                    <div class="card mb-4 shadow-sm">
+                        <div class="card-header">
+                            <h4 id="form-title" class="my-0 fw-normal">Add New Question</h4>
+                        </div>
+                        <div class="card-body">
+                            <form id="question-form">
+                                <input type="hidden" id="question-id">
+                                <div class="mb-3">
+                                    <label for="question-text" class="form-label">Question Text</label>
+                                    <textarea class="form-control" id="question-text" rows="3" required></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="question-image" class="form-label">Image (Optional)</label>
+                                    <input type="file" class="form-control" id="question-image" accept="image/*">
+                                    <img id="question-image-preview" src="#" alt="Image Preview" class="img-thumbnail mt-2" style="display: none; max-width: 150px;"/>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Answer Choices (Mark the correct one)</label>
+                                    <div class="input-group mb-2">
+                                        <div class="input-group-text"><input class="form-check-input mt-0" type="radio" name="correct-answer" value="0" required></div>
+                                        <input type="text" class="form-control choice-input" placeholder="Choice 1">
+                                    </div>
+                                    <div class="input-group mb-2">
+                                        <div class="input-group-text"><input class="form-check-input mt-0" type="radio" name="correct-answer" value="1"></div>
+                                        <input type="text" class="form-control choice-input" placeholder="Choice 2">
+                                    </div>
+                                    <div class="input-group mb-2">
+                                        <div class="input-group-text"><input class="form-check-input mt-0" type="radio" name="correct-answer" value="2"></div>
+                                        <input type="text" class="form-control choice-input" placeholder="Choice 3">
+                                    </div>
+                                    <div class="input-group">
+                                        <div class="input-group-text"><input class="form-check-input mt-0" type="radio" name="correct-answer" value="3"></div>
+                                        <input type="text" class="form-control choice-input" placeholder="Choice 4">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="difficulty" class="form-label">Difficulty</label>
+                                        <select class="form-select" id="difficulty" required>
+                                            <option value="Easy">Easy</option>
+                                            <option value="Medium">Medium</option>
+                                            <option value="Hard">Hard</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="score" class="form-label">Score</label>
+                                        <input type="number" class="form-control" id="score" min="1" required>
+                                    </div>
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <button type="submit" id="save-question-btn" class="btn btn-primary btn-lg">Save Question</button>
+                                    <button type="button" id="cancel-edit-btn" class="btn btn-secondary" style="display:none;">Cancel Edit</button>
+                                </div>
+                            </form>
+                            <p class="mt-3 fw-bold">Total Exam Score: <span id="total-score" class="badge bg-success">0</span> / 100</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="card shadow-sm">
+                        <div class="card-header">
+                            <h4 class="my-0 fw-normal">Questions in This Exam</h4>
+                        </div>
+                        <div class="card-body">
+                            <div id="questions-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/utils.js"></script>
+    <script src="../js/question-management.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
