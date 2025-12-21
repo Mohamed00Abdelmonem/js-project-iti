@@ -1,75 +1,74 @@
 # Project Quiz System
 
 ## How the Project Works
-Students can register and log in to the system, view available exams, take quizzes, and see their results.
-Teachers can log in using predefined accounts, create exams, and manage questions for each exam.
+Students can register and login to the system, see available exams, take quizzes, and check their results.
+Teachers login using predefined accounts, create exams, and manage questions for each exam.
 
 ---
 
 ## JavaScript Files 
 
 ### storage.js
-This file is responsible for initializing the main data used in the project.
-It automatically creates predefined teacher accounts and stores them in LocalStorage if they do not already exist.
-This allows teachers to log in without a registration process.
+This file is responsible for initialize the main data used in the project.
+It create predefined teacher accounts automatically and store them in LocalStorage if they not already exist.
+This allow teachers to login without doing registration.
 
 ---
 
 ### utils.js
-This file contains shared utility functions used across the project.
-The main function retrieves the currently logged-in user from SessionStorage and is used to protect pages based on user roles.
+This file contains shared utility functions that used in many pages.
+The main function get the currently logged in user from SessionStorage and used to protect pages based on user role.
 
 ---
 
 ### auth.js
-This file handles user registration and login.
+This file handle user registration and login.
 
-During registration, student data such as username, password, grade, mobile number, and profile picture is saved in LocalStorage.
-During login, the authenticated user is stored in SessionStorage to track the active session.
+During registration, student data like username, password, grade, mobile number, and profile picture is saved in LocalStorage.
+During login, the logged in user is stored in SessionStorage to track the active session.
 
 ---
 
 ### teacher-dashboard.js
-This file controls the teacher dashboard.
-It verifies that the logged-in user is a teacher and allows them to create exams, view existing exams, delete exams, and navigate to question management.
+This file control the teacher dashboard page.
+It check if the logged in user is teacher and allow him to create exams, view existing exams, delete exams, and go to question management page.
 
 ---
 
 ### question-management.js
-This file manages exam questions.
-Teachers can add, edit, and delete questions, define answer choices, select the correct answer, assign difficulty levels, and set scores.
-Questions can also include optional images.
+This file manage exam questions.
+Teachers can add, edit, and delete questions, set answer choices, select the correct answer, set difficulty level, and question score.
+Questions also can include optional images.
 
-A validation rule ensures that the total exam score does not exceed 100.
+There is validation rule to make sure total exam score not exceed 100.
 
 ---
 
 ### student-profile.js
-This file handles the student profile page.
-It displays the student’s information, available exams, and completed exams with scores and dates.
-Students can start a quiz directly from this page.
+This file handle the student profile page.
+It show student information, available exams, and completed exams with score and date.
+Students can start quiz directly from this page.
 
 ---
 
 ### quiz.js
-This file controls the quiz execution.
-It handles question and answer shuffling, timers, score calculation, sound effects, and final result display.
-Quiz results are saved to the student’s profile in LocalStorage.
+This file control the quiz process.
+It handle question and answer shuffle, timer, score calculation, sound effects, and final result display.
+Quiz results is saved to student profile in LocalStorage.
 
 ---
 
 ## Image Storage
-Profile pictures and question images are converted to Base64 strings using the FileReader API.
-These images are stored as strings inside LocalStorage rather than as physical image files.
+Profile pictures and question images are converted to Base64 string using FileReader API.
+These images stored as string inside LocalStorage not as real image files.
 
 ---
 
 ## LocalStorage and SessionStorage Usage
-LocalStorage is used to store persistent data such as users, exams, questions, and quiz results.
-SessionStorage is used to store the currently logged-in user and is cleared on logout or when the session ends.
-
+LocalStorage i am using it to store permanent data like users, exams, questions, and quiz results.
+SessionStorage i used it to store the currently logged in user and it cleared when user logout or session end.
 
 ---
 
 ## Team Communication
-email:  mmohamedabdelm@gmail.com
+email: mmohamedabdelm@gmail.com
